@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Galería de Imágenes - AWS S3</title>
+
+  <link rel="stylesheet" href="styles.css">
+
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    body{
+      background:#f4f7fb;
+      color:#333;
+      min-height:100vh;
+      padding:40px 20px;
+    }
+
+    .container{
+      max-width:1200px;
+      margin:auto;
+    }
+
+    .header{
+      text-align:center;
+      margin-bottom:40px;
+    }
+
+    .header h1{
+      font-size:2.5rem;
+      color:#1e3a8a;
+      margin-bottom:10px;
+    }
+
+    .header p{
+      color:#666;
+      font-size:1rem;
+    }
+
+    .upload-card{
+      background:white;
+      border-radius:16px;
+      padding:30px;
+      box-shadow:0 4px 15px rgba(0,0,0,0.08);
+      margin-bottom:40px;
+    }
+
+    .upload-area{
+      border:2px dashed #93c5fd;
+      border-radius:12px;
+      padding:30px;
+      text-align:center;
+      background:#eff6ff;
+      transition:0.3s;
+    }
+
+    .upload-area:hover{
+      background:#dbeafe;
+    }
+
+    input[type="file"]{
+      margin-top:15px;
+      margin-bottom:20px;
+    }
+
+    button{
+      background:#2563eb;
+      color:white;
+      border:none;
+      padding:12px 24px;
+      border-radius:10px;
+      cursor:pointer;
+      font-size:1rem;
+      transition:0.3s;
+    }
+
+    button:hover{
+      background:#1d4ed8;
+    }
+
+    #status{
+      margin-top:15px;
+      font-weight:bold;
+      color:#059669;
+      text-align:center;
+    }
+
+    .gallery-title{
+      margin-bottom:20px;
+      font-size:1.5rem;
+      color:#1e293b;
+    }
+
+    #gallery{
+      display:grid;
+      grid-template-columns:repeat(auto-fill,minmax(250px,1fr));
+      gap:25px;
+    }
+
+    .card{
+      background:white;
+      border-radius:16px;
+      overflow:hidden;
+      box-shadow:0 4px 15px rgba(0,0,0,0.08);
+      transition:0.3s;
+    }
+
+    .card:hover{
+      transform:translateY(-5px);
+    }
+
+    .card img{
+      width:100%;
+      height:220px;
+      object-fit:cover;
+      display:block;
+    }
+
+    .card-content{
+      padding:15px;
+    }
+
+    .card button{
+      width:100%;
+      background:#dc2626;
+    }
+
+    .card button:hover{
+      background:#b91c1c;
+    }
+
+    .footer{
+      margin-top:50px;
+      text-align:center;
+      color:#777;
+      font-size:0.9rem;
+    }
+
+    @media(max-width:768px){
+      .header h1{
+        font-size:2rem;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="container">
+
+    <!-- HEADER -->
+    <div class="header">
+      <h1>📸 Mi Galería en AWS S3</h1>
+      <p>
+        Aplicación segura usando Amazon S3 + Presigned URLs
+      </p>
+    </div>
+
+    <!-- UPLOAD -->
+    <div class="upload-card">
+
+      <div class="upload-area">
+
+        <h2>Subir Imagen</h2>
+
+        <p style="margin-top:10px;color:#555;">
+          Formatos permitidos:
+          JPG, PNG, WEBP (máx 5MB)
+        </p>
+
+        <input
+          type="file"
+          id="file"
+          accept="image/jpeg,image/png,image/webp"
+        >
+
+        <br>
+
+        <button id="uploadBtn">
+          ⬆ Subir Imagen
+        </button>
+
+        <div id="status"></div>
+
+      </div>
+
+    </div>
+
+    <!-- GALERIA -->
+    <h2 class="gallery-title">
+      🖼 Galería de Imágenes
+    </h2>
+
+    <div id="gallery"></div>
+
+    <!-- FOOTER -->
+    <div class="footer">
+      Laboratorio AWS S3 - Seguridad con Presigned URLs
+    </div>
+
+  </div>
+
+  <script src="app.js"></script>
+
+</body>
+</html>
